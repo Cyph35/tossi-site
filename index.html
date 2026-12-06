@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tossi: throw photos between your iPhone and Mac</title>
+  <meta name="description" content="Tossi sends photos, videos and files between your nearby iPhone and Mac with a flick. Direct, encrypted, no accounts and no cloud.">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="throw.js" defer></script>
+  <script src="story.js" defer></script>
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="mark" href="index.html">Tossi</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 1. The moment itself -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-copy">
+        <h1 id="hero-title">Throw it. It lands.</h1>
+        <p class="lead">Photos, videos and files go from your iPhone to your Mac, or to another iPhone, with a flick. No cables, no accounts, no cloud.</p>
+        <p class="avail">Coming to the App Store for iPhone and Mac.</p>
+      </div>
+
+      <div class="wrap scene" id="try" role="group" aria-label="Try it: an iPhone and a MacBook">
+        <div class="device phone" data-device="phone">
+          <div class="screen">
+            <div class="statusbar" aria-hidden="true"><span>9:41</span><i class="battery"></i></div>
+            <span class="island" aria-hidden="true"></span>
+            <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>MacBook</span>
+            <button class="hand" type="button"></button>
+            <p class="hint" aria-hidden="true"></p>
+            <p class="toast" aria-hidden="true"></p>
+          </div>
+        </div>
+        <div class="device mac" data-device="mac">
+          <div class="lid">
+            <div class="display">
+              <div class="menubar" aria-hidden="true"><b>Tossi</b><span>File</span><span>Edit</span><span>Window</span><em>9:41</em></div>
+              <div class="window">
+                <div class="titlebar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span>Tossi</div>
+                <div class="screen">
+                  <div class="dropzone" aria-hidden="true">Drag files here or to the drop zone.</div>
+                  <p class="hint" aria-hidden="true"></p>
+                  <p class="toast" aria-hidden="true"></p>
+                </div>
+              </div>
+            </div>
+            <span class="notch" aria-hidden="true"></span>
+          </div>
+          <div class="base" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="wrap scene-bar">
+        <div class="pick" role="group" aria-label="What to throw">
+          <button type="button" data-count="1" aria-pressed="true">One photo</button>
+          <button type="button" data-count="12" aria-pressed="false">A whole set</button>
+        </div>
+        <p class="scene-note">Flick the photo to the MacBook, or tap it. Then drag it back.</p>
+        <p class="sr" id="throw-live" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 2. How it works, played by scrolling -->
+    <section id="how" class="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title" class="center">Pick. Hold. Flick.</h2>
+      </div>
+      <!-- With motion, scrolling plays the throw on the pinned phone; without it, the steps read as a plain list. -->
+      <div class="story">
+        <div class="wrap story-pin">
+          <ol class="steps">
+            <li><div><h3>Pick</h3><p>Choose photos, videos or any files. Pick a whole set and they come up as a fanned hand of cards.</p></div></li>
+            <li><div><h3>Hold toward the other device</h3><p>A soft light gathers at the edge you aim at, and the other screen shows what is coming before you let go.</p></div></li>
+            <li><div><h3>Flick</h3><p>It leaves in light and lands on the other device, in the direction you threw it. A set spreads apart as it arrives, and the other side chooses to accept it.</p></div></li>
+          </ol>
+          <div class="device phone story-phone" aria-hidden="true">
+            <div class="screen">
+              <div class="statusbar"><span>9:41</span><i class="battery"></i></div>
+              <span class="island"></span>
+              <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>MacBook</span>
+              <div class="story-hand"></div>
+              <div class="glow" data-edge="right"></div>
+              <div class="flare" data-edge="right"></div>
+              <p class="hint hint-pick">Pick a whole set.</p>
+              <p class="hint hint-hold">Flick to throw to MacBook.</p>
+              <p class="sent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.7L16 9.8"/></svg>Sent to MacBook</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Speed, shown in real time -->
+    <section class="speed" aria-labelledby="speed-title">
+      <div class="wrap">
+        <h2 id="speed-title" class="statement">A <strong>789&nbsp;MB</strong> video crossed from iPhone to Mac in <strong>9.2&nbsp;seconds</strong>.</h2>
+        <div class="run" aria-hidden="true">
+          <div class="track"><i></i></div>
+          <div class="run-labels"><span class="mb">789 MB</span><span class="secs">9.2 s</span></div>
+        </div>
+        <button class="play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch 9.2 seconds</button>
+        <p class="note">Measured on a direct link: a MacBook on the iPhone's Personal Hotspot. Start the next throw while one is still going; up to four travel at once.</p>
+      </div>
+    </section>
+
+    <!-- 4. Every direction -->
+    <section class="ways" aria-labelledby="ways-title">
+      <div class="wrap">
+        <h2 id="ways-title" class="ways-line">iPhone to Mac.<br><span>Mac to iPhone.</span><br><span>iPhone to iPhone.</span></h2>
+        <p class="ways-copy">On the Mac, drop files on the Tossi window, or on the drop zone at the edge of your screen. Photos and videos land in Photos on iPhone; files land in Downloads on the Mac.</p>
+      </div>
+    </section>
+
+    <!-- 5. Privacy, the one dark band -->
+    <section class="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <h2 id="privacy-title">Nothing to collect.</h2>
+        <p class="privacy-copy">Tossi has no servers, no accounts, no analytics and no ads. You pair your devices once by comparing a code on both screens. Every connection after that is encrypted and goes straight from one device to the other, over your Wi-Fi or a direct link between them.</p>
+        <p><a href="privacy.html">Read the privacy policy</a></p>
+      </div>
+    </section>
+
+    <!-- 6. Close -->
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <img class="icon" src="img/icon.webp" width="112" height="112" loading="lazy" decoding="async" alt="">
+        <h2 id="closing-title">Tossi</h2>
+        <p class="avail">Coming to the App Store for iPhone and Mac.</p>
+        <a class="again" href="#try">Throw one more</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Tossi</span>
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
