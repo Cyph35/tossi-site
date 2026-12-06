@@ -24,6 +24,7 @@
   const toastTimer = {};
 
   const other = d => (d === "phone" ? "mac" : "phone");
+  const edgeOf = (x, y) => (Math.abs(x) > Math.abs(y) ? (x < 0 ? "left" : "right") : (y < 0 ? "top" : "bottom"));
   const toward = d => (d === "phone" ? (stacked.matches ? "top" : "right") : (stacked.matches ? "bottom" : "left"));
   const sleep = ms => new Promise(t => setTimeout(t, ms));
   const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
@@ -90,10 +91,11 @@
   }
   function clearToasts() { for (const [name, d] of Object.entries(dev)) { clearTimeout(toastTimer[name]); d.toast.classList.remove("on"); } }
 
-  async function throwAcross(from = { x: 0, y: 0 }, speed = 1, announce = true) {
+  // dir: the flick direction [x, y]; any direction throws, and the card leaves that way. Without it, it leaves toward the other device.
+  async function throwAcross(from = { x: 0, y: 0 }, speed = 1, announce = true, dir) {
     if (busy) return;
     busy = true; clearToasts();
-    const src = holder, dst = other(holder), exit = toward(src), entry = toward(dst), [vx, vy] = vec[exit];
+    const src = holder, dst = other(holder), exit = dir ? edgeOf(...dir) : toward(src), entry = toward(dst), [vx, vy] = vec[exit];
     const r = dev[src].screen.getBoundingClientRect(), s = dev[dst].screen.getBoundingClientRect();
     const along = clamp(vx ? 0.5 + from.y / r.height : 0.5 + from.x / r.width, 0.15, 0.85);
     const tilt = from.x / 40, n = shown(), badge = hand.querySelector(".count");
@@ -109,10 +111,11 @@
       flare(dst, entry, 0.5, 0.5, 500);
       await hand.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 }).finished;
     } else {
-      const leave = Math.max(240, 440 - 120 * speed), far = vx ? r.width : r.height;
+      const leave = Math.max(240, 440 - 120 * speed), far = Math.max(r.width, r.height);
+      const len = dir ? Math.hypot(...dir) : 1, [ux, uy] = dir ? [dir[0] / len, dir[1] / len] : [vx, vy];
       const spin = (vx ? vx : 1) * 14 * Math.min(speed, 1.6);
       hand.animate([{ transform: `translate(${from.x}px, ${from.y}px) rotate(${tilt}deg)` },
-        { transform: `translate(${from.x + vx * far}px, ${from.y + vy * far}px) rotate(${tilt + spin}deg) scale(0.92)` }],
+        { transform: `translate(${from.x + ux * far}px, ${from.y + uy * far}px) rotate(${tilt + spin}deg) scale(0.92)` }],
         { duration: leave, easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" });
       setTimeout(() => flare(src, exit, along, 0.95, 900), leave * 0.5);
       await sleep(leave + 130);   // a breath in the air between the devices
@@ -168,9 +171,11 @@
   function paint() {
     if (!drag) return;
     drag.frame = 0;
-    const { x, y } = drag, r = dev[holder].screen.getBoundingClientRect(), [vx, vy] = vec[toward(holder)];
+    const { x, y } = drag, r = dev[holder].screen.getBoundingClientRect();
     hand.style.transform = `translate(${x}px, ${y}px) rotate(${x / 40}deg)`;
-    hold(clamp((x * vx + y * vy) / ((vx ? r.width : r.height) * 0.42), 0, 1));
+    const edge = edgeOf(x, y), glow = dev[holder].glow;
+    if (glow.dataset.edge !== edge) glow.dataset.edge = edge;   // the light gathers at whichever edge you aim at
+    hold(clamp(Math.hypot(x, y) / (Math.min(r.width, r.height) * 0.42), 0, 1));
   }
   hand.addEventListener("pointermove", e => {
     if (!drag) return;
@@ -184,16 +189,16 @@
     const d = drag; drag = null;
     cancelAnimationFrame(d.frame);
     scene.classList.remove("dragging");
-    if (performance.now() - d.t > 120) { d.vx = 0; d.vy = 0; }   // held still before letting go: not a flick
+    if (performance.now() - d.t > 150) { d.vx = 0; d.vy = 0; }   // held still before letting go: not a flick
     if (Math.hypot(d.x, d.y) < 6) { hand.style.transform = ""; hold(0); return; }   // a tap: the click that follows throws
     dragged = true;
-    const r = dev[holder].screen.getBoundingClientRect(), [vx, vy] = vec[toward(holder)];
-    const along = d.vx * vx + d.vy * vy, reach = (d.x * vx + d.y * vy) / ((vx ? r.width : r.height) * 0.42), speed = Math.hypot(d.vx, d.vy);
+    const r = dev[holder].screen.getBoundingClientRect(), speed = Math.hypot(d.vx, d.vy);
+    const reach = Math.hypot(d.x, d.y) / (Math.min(r.width, r.height) * 0.42);
     hand.style.transform = "";
-    if (along > 0.35 || reach > 0.7) return throwAcross({ x: d.x, y: d.y }, Math.max(speed, 0.6));
+    // a flick (fast) or a long drag throws, in any direction; a short slow drag settles back
+    if (speed > 0.3 || reach > 0.7) return throwAcross({ x: d.x, y: d.y }, Math.max(speed, 0.6), true, speed > 0.3 ? [d.vx, d.vy] : [d.x, d.y]);
     hold(0);
     hand.animate([{ transform: `translate(${d.x}px, ${d.y}px) rotate(${d.x / 40}deg)` }, { transform: "translate(0, 0)" }], { duration: 380, easing: out });
-    if (speed > 0.5) nudge();
   };
   hand.addEventListener("pointerup", release);
   hand.addEventListener("pointercancel", release);

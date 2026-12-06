@@ -3,7 +3,7 @@
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   // the story needs a tall enough screen to show the phone and its step together; short or zoomed views get the list
-  if (reduce.matches || !matchMedia("(min-height: 640px)").matches) return;   // shortcut: settings changed mid-visit apply on reload
+  if (reduce.matches || !matchMedia("(min-height: 500px)").matches) return;   // shortcut: settings changed mid-visit apply on reload
   document.documentElement.classList.add("motion");
 
   // The speed bar fills in the real measured time when asked.

@@ -140,10 +140,10 @@ section { padding-block: var(--chapter); }
 .how h2 { margin-bottom: var(--s7); }
 .story-pin { display: grid; grid-template-columns: minmax(0, 30rem) auto; justify-content: center; gap: clamp(var(--s7), 10vw, 160px); align-items: center; }
 .story-phone { display: none; }
-.story-phone .screen { width: 260px; }
+.story-phone .screen { width: min(260px, (100svh - 96px) * 0.46); }   /* shrinks to fit short screens */
 .story .island { top: 2.2%; }
 .story .chip { top: 9%; }
-.story-hand { position: absolute; left: 50%; top: 48%; width: 180px; aspect-ratio: 4 / 3; margin: -67.5px 0 0 -90px; z-index: 2; }
+.story-hand { position: absolute; left: 50%; top: 48%; width: 69%; aspect-ratio: 4 / 3; margin: -26% 0 0 -34.5%; z-index: 2; }   /* % of the screen, so it scales with the phone */
 .story .glow[data-edge="right"] { right: -6px; width: 58%; }
 .sent { position: absolute; inset: auto 0 46%; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; font-weight: 600; opacity: 0; }
 .sent svg { width: 22px; height: 22px; }
@@ -286,8 +286,7 @@ footer a:hover { color: var(--ink); }
   .window { margin: 4% 6% 5%; }
   html.motion .story-pin { grid-template-columns: 1fr; align-content: center; justify-items: center; gap: var(--s5); }
   html.motion .story-phone { order: -1; }
-  .story-phone .screen { width: 190px; border-radius: 34px; }
-  .story-hand { width: 130px; margin: -48.75px 0 0 -65px; }
+  .story-phone .screen { width: min(190px, (100svh - 18em) * 0.46); border-radius: 34px; }
   html.motion .steps { position: relative; width: 100%; max-width: 46ch; height: 9.5em; }
   html.motion .steps li { position: absolute; inset: 0; }
   .story .steps li:nth-child(1) { animation-name: story-step-1, story-fade-1; }
