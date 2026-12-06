@@ -1,6 +1,6 @@
 // The hero scene: throw from the iPhone to the Mac and back, like Tossi does.
-// Hold toward the other device and soft light gathers at that edge while the other screen shows a preview.
-// Let go fast (or tap, or press Enter) and it leaves in light and lands on the other screen; a deck fans as it arrives.
+// Drag in any direction and soft light gathers at that edge while the other screen shows a preview.
+// Flick or drag far, in any direction (or tap, or press Enter) and it leaves in light and lands on the other screen; a deck fans as it arrives.
 // Reduce Motion: a crossfade and a brief glow, no flight.
 (() => {
   const scene = document.querySelector(".scene");
@@ -122,9 +122,9 @@
       move(dst);
       const [ex, ey] = vec[entry], dist = (ex ? s.width : s.height) / 2 + hand.offsetWidth;
       // the landing keeps the throw's position along the edge and its speed: a harder flick lands quicker
-      const lateral = (along - 0.5) * (vx ? s.height : s.width);
+      const same = !vx === !ex, lateral = same ? (along - 0.5) * (ex ? s.height : s.width) : 0;   // a flick on the other axis lands centred
       const land = clamp(820 - 120 * speed, 520, 820) + (n > 1 ? 280 : 0);
-      flare(dst, entry, along, 0.9, 1100);
+      flare(dst, entry, same ? along : 0.5, 0.9, 1100);
       if (badge) badge.style.opacity = 0;
       await Promise.all(cards().map(c => {
         const i = +c.dataset.i;
@@ -154,7 +154,7 @@
     label();
   }
 
-  // Thrown away from the other device: it comes back, and the hint points the way.
+  // Arrow key away from the other device: it stays, and the hint points the way.
   function nudge() {
     const h = dev[holder].hint, [vx, vy] = vec[toward(holder)];
     if (reduce.matches) return void h.animate([{ opacity: 1 }, { opacity: 0.4 }, { opacity: 1 }], { duration: 500, iterations: 2 });
