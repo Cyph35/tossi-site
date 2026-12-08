@@ -84,6 +84,43 @@
     dev[other(holder)].peek.style.opacity = (clamp((p - 0.25) / 0.75, 0, 1) * 0.55).toFixed(3);
   }
 
+  // A finger floats in, presses (a frosted contact dot and a ripple under the tip), swipes the card toward the edge leaning
+  // into it with the dot travelling along, then lifts off. Resolves when the swipe starts, so the card goes with it.
+  async function swipe(d, ux, uy, far, leave) {
+    const screen = dev[d].screen;
+    const dot = Object.assign(document.createElement("span"), { className: "contact" });
+    const ring = Object.assign(document.createElement("span"), { className: "contact ring" });
+    const f = Object.assign(document.createElement("span"), { className: "finger", innerHTML: FINGER });
+    screen.append(dot, ring, f);
+    const at = "translate(-30%, -8%)", c = "translate(-50%, -50%)";   // fingertip, and the dot, on the card's centre
+    const air = "drop-shadow(0 18px 16px rgb(0 0 0 / 0.28))", glass = "drop-shadow(0 4px 5px rgb(0 0 0 / 0.5))";
+    const lean = (ux || 0) * 10 - (uy || 0) * 4;
+    // floating in, then down onto the glass with a small squish
+    await f.animate([
+      { transform: `${at} translate(10px, 34px) rotate(8deg) scale(1.18)`, opacity: 0, filter: air },
+      { transform: `${at} rotate(1deg) scale(1.03)`, opacity: 1, filter: air, offset: 0.7 },
+      { transform: `${at} scale(0.95)`, opacity: 1, filter: glass }],
+      { duration: 420, easing: "cubic-bezier(0.2, 0.9, 0.3, 1)", fill: "forwards" }).finished;
+    dot.animate([{ transform: `${c} scale(0.4)`, opacity: 0 }, { transform: `${c} scale(1)`, opacity: 1 }], { duration: 140, easing: out, fill: "forwards" });
+    ring.animate([{ transform: `${c} scale(0.6)`, opacity: 0.8 }, { transform: `${c} scale(2.2)`, opacity: 0 }],
+      { duration: 600, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "forwards" }).finished.then(() => ring.remove());
+    await sleep(110);
+    // the swipe with the dot under the tip, then the lift
+    const dx = ux * far * 0.5, dy = uy * far * 0.5, ms = leave + 260, ease = "cubic-bezier(0.45, 0, 0.4, 1)";
+    dot.animate([
+      { transform: `${c} scale(1)`, opacity: 1 },
+      { transform: `${c} translate(${dx}px, ${dy}px) scale(0.9)`, opacity: 0.9, offset: 0.62 },
+      { transform: `${c} translate(${dx * 1.06}px, ${dy * 1.06}px) scale(0.5)`, opacity: 0, offset: 0.75 },
+      { transform: `${c} translate(${dx * 1.06}px, ${dy * 1.06}px) scale(0.5)`, opacity: 0 }],
+      { duration: ms, easing: ease, fill: "forwards" }).finished.then(() => dot.remove());
+    f.animate([
+      { transform: `${at} scale(0.95)`, opacity: 1, filter: glass },
+      { transform: `${at} translate(${dx}px, ${dy}px) rotate(${lean}deg) scale(0.95)`, opacity: 1, filter: glass, offset: 0.62 },
+      { transform: `${at} translate(${dx * 1.2}px, ${dy * 1.2 - 22}px) rotate(${lean * 1.4}deg) scale(1.14)`, opacity: 0, filter: air }],
+      { duration: ms, easing: ease, fill: "forwards" }).finished.then(() => f.remove());
+  }
+  const FINGER = '<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M15 5.5a3.5 3.5 0 0 1 7 0V22l2-.4a3.4 3.4 0 0 1 4 2.3 3.4 3.4 0 0 1 4.2 2.4 3.4 3.4 0 0 1 4.3 3V38a12 12 0 0 1-12 12h-3.2a12 12 0 0 1-9.6-4.8L5.3 37.3a3.4 3.4 0 0 1 5-4.6L15 37z"/></svg>';
+
   function toast(d, text) {
     const t = dev[d].toast;
     t.textContent = text; t.classList.add("on");
@@ -114,6 +151,7 @@
       const leave = Math.max(240, 440 - 120 * speed), far = Math.max(r.width, r.height);
       const len = dir ? Math.hypot(...dir) : 1, [ux, uy] = dir ? [dir[0] / len, dir[1] / len] : [vx, vy];
       const spin = (vx ? vx : 1) * 14 * Math.min(speed, 1.6);
+      if (!from.x && !from.y) await swipe(src, ux, uy, far, leave);   // a tap: a finger shows the flick it stands for
       hand.animate([{ transform: `translate(${from.x}px, ${from.y}px) rotate(${tilt}deg)` },
         { transform: `translate(${from.x + ux * far}px, ${from.y + uy * far}px) rotate(${tilt + spin}deg) scale(0.92)` }],
         { duration: leave, easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" });

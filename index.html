@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#f5f5f7">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="img/favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=6">
   <script>document.documentElement.classList.add("js")</script>
-  <script src="throw.js" defer></script>
-  <script src="story.js" defer></script>
+  <script src="throw.js?v=6" defer></script>
+  <script src="story.js?v=6" defer></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -75,34 +75,55 @@
       </div>
     </section>
 
-    <!-- 2. How it works, played by scrolling -->
+    <!-- 2. How it works, in three phones -->
     <section id="how" class="how" aria-labelledby="how-title">
       <div class="wrap">
         <h2 id="how-title" class="center">Pick. Hold. Flick.</h2>
       </div>
-      <!-- With motion, scrolling plays the throw on the pinned phone; without it, the steps read as a plain list. -->
-      <div class="story">
-        <div class="wrap story-pin">
-          <ol class="steps">
-            <li><div><h3>Pick</h3><p>Choose photos, videos or any files. Pick a whole set and they come up as a fanned hand of cards.</p></div></li>
-            <li><div><h3>Hold toward the other device</h3><p>A soft light gathers at the edge you aim at, and the other screen shows what is coming before you let go.</p></div></li>
-            <li><div><h3>Flick</h3><p>It leaves in light and lands on the other device, in the direction you threw it. A set spreads apart as it arrives, and the other side chooses to accept it.</p></div></li>
-          </ol>
-          <div class="device phone story-phone" aria-hidden="true">
+      <!-- Three phones, each playing its step on a loop (still under Reduce Motion). -->
+      <ol class="wrap frames">
+        <li class="frame frame-pick">
+          <div class="device phone" aria-hidden="true">
             <div class="screen">
               <div class="statusbar"><span>9:41</span><i class="battery"></i></div>
               <span class="island"></span>
               <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>MacBook</span>
-              <div class="story-hand"></div>
+              <div class="frame-hand"></div>
+              <p class="hint">Pick a whole set.</p>
+            </div>
+          </div>
+          <h3><span class="num" aria-hidden="true">1</span>Pick</h3>
+          <p>Choose photos, videos or any files. Pick a whole set and they come up as a fanned hand of cards.</p>
+        </li>
+        <li class="frame frame-hold">
+          <div class="device phone" aria-hidden="true">
+            <div class="screen">
+              <div class="statusbar"><span>9:41</span><i class="battery"></i></div>
+              <span class="island"></span>
+              <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>MacBook</span>
+              <div class="frame-hand"></div>
               <div class="glow" data-edge="right"></div>
+              <p class="hint">Flick to throw to MacBook.</p>
+            </div>
+          </div>
+          <h3><span class="num" aria-hidden="true">2</span>Hold toward the other device</h3>
+          <p>A soft light gathers at the edge you aim at, and the other screen shows what is coming before you let go.</p>
+        </li>
+        <li class="frame frame-flick">
+          <div class="device phone" aria-hidden="true">
+            <div class="screen">
+              <div class="statusbar"><span>9:41</span><i class="battery"></i></div>
+              <span class="island"></span>
+              <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>MacBook</span>
+              <div class="frame-hand"></div>
               <div class="flare" data-edge="right"></div>
-              <p class="hint hint-pick">Pick a whole set.</p>
-              <p class="hint hint-hold">Flick to throw to MacBook.</p>
               <p class="sent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.7L16 9.8"/></svg>Sent to MacBook</p>
             </div>
           </div>
-        </div>
-      </div>
+          <h3><span class="num" aria-hidden="true">3</span>Flick</h3>
+          <p>It leaves in light and lands on the other device, in the direction you threw it. A set spreads apart as it arrives, and the other side chooses to accept it.</p>
+        </li>
+      </ol>
     </section>
 
     <!-- 3. Speed, shown in real time -->

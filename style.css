@@ -127,6 +127,14 @@ section { padding-block: var(--chapter); }
 .glow[data-edge="right"] { right: -24px; background: radial-gradient(42% 26% at 100% 34%, var(--orchid), transparent 72%), radial-gradient(46% 28% at 100% 62%, var(--peri), transparent 72%), radial-gradient(40% 22% at 100% 47%, var(--rose), transparent 72%), radial-gradient(34% 18% at 100% 78%, var(--apricot), transparent 72%), radial-gradient(22% 14% at 100% 50%, #fff, transparent 72%); }
 .glow[data-edge="top"] { top: -24px; background: radial-gradient(26% 42% at 34% 0%, var(--orchid), transparent 72%), radial-gradient(28% 46% at 62% 0%, var(--peri), transparent 72%), radial-gradient(22% 40% at 47% 0%, var(--rose), transparent 72%), radial-gradient(18% 34% at 78% 0%, var(--apricot), transparent 72%), radial-gradient(14% 22% at 50% 0%, #fff, transparent 72%); }
 .glow[data-edge="bottom"] { bottom: -24px; background: radial-gradient(26% 42% at 34% 100%, var(--orchid), transparent 72%), radial-gradient(28% 46% at 62% 100%, var(--peri), transparent 72%), radial-gradient(22% 40% at 47% 100%, var(--rose), transparent 72%), radial-gradient(18% 34% at 78% 100%, var(--apricot), transparent 72%), radial-gradient(14% 22% at 50% 100%, #fff, transparent 72%); }
+/* the finger that shows a tap as a flick */
+.finger { position: absolute; left: 50%; top: 50%; width: 22%; z-index: 5; pointer-events: none; opacity: 0; transform-origin: 40% 8%; will-change: transform, opacity, filter; }
+/* where the fingertip meets the glass: a frosted dot, and a ring that ripples out on the press */
+.contact { position: absolute; left: 50%; top: 50%; width: 15%; aspect-ratio: 1; border-radius: 50%; z-index: 4; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.35) 60%, rgb(255 255 255 / 0.1)); box-shadow: 0 0 14px rgb(255 255 255 / 0.35);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.contact.ring { background: none; box-shadow: none; border: 1.5px solid rgb(255 255 255 / 0.7); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.finger svg { display: block; width: 100%; fill: #fff; stroke: #1d1d1f; stroke-width: 1.6; stroke-linejoin: round; }
 /* while dragging, glow and preview follow the pointer exactly; the fade only runs on release */
 .scene.dragging :is(.glow, .peek) { transition: none; will-change: opacity; }
 .peek { position: absolute; width: var(--card-w); aspect-ratio: 4 / 3; opacity: 0; pointer-events: none; z-index: 2; transition: opacity 0.25s; }
@@ -135,77 +143,57 @@ section { padding-block: var(--chapter); }
 .peek[data-edge="right"] { right: 0; top: 48%; translate: 72% -50%; rotate: -6deg; }
 .peek[data-edge="top"] { top: 0; left: 50%; translate: -50% -72%; rotate: 4deg; }
 
-/* 2. how it works: a scroll story with motion, a plain list without */
+/* 2. how it works: three still phones, one per step */
 .how { padding-bottom: var(--s7); }
 .how h2 { margin-bottom: var(--s7); }
-.story-pin { display: grid; grid-template-columns: minmax(0, 30rem) auto; justify-content: center; gap: clamp(var(--s7), 10vw, 160px); align-items: center; }
-.story-phone { display: none; }
-.story-phone .screen { width: min(260px, (100svh - 96px) * 0.46); }   /* shrinks to fit short screens */
-.story .island { top: 2.2%; }
-.story .chip { top: 9%; }
-.story-hand { position: absolute; left: 50%; top: 48%; width: 69%; aspect-ratio: 4 / 3; margin: -26% 0 0 -34.5%; z-index: 2; }   /* % of the screen, so it scales with the phone */
-.story .glow[data-edge="right"] { right: -6px; width: 58%; }
-.sent { position: absolute; inset: auto 0 46%; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; font-weight: 600; opacity: 0; }
+.frames { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6); }
+.frame { display: grid; justify-items: center; align-content: start; text-align: center; gap: var(--s3); }
+.frame .device { margin-bottom: var(--s4); }
+.frame .island { top: 2.2%; }
+.frame .chip { top: 9%; }
+.frame h3 { display: inline-flex; align-items: center; gap: var(--s2); font-size: clamp(1.25rem, 2vw, 1.5rem); letter-spacing: -0.02em; margin: 0; }
+.frame p { color: var(--ink-sub); margin: 0; max-width: 32ch; }
+.num { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--ink); color: var(--raised, #fff); font-size: 0.8em; font-variant-numeric: tabular-nums; }
+.frame-hand { position: absolute; left: 50%; top: 48%; width: 69%; aspect-ratio: 4 / 3; margin: -26% 0 0 -34.5%; z-index: 2; }   /* % of the screen, so it scales with the phone */
+.frame-hold .frame-hand { transform: translate(21%, 0) rotate(4deg); }   /* pulled toward the right edge */
+.frame-hold .glow { opacity: 0.9; right: -6px; width: 58%; }
+.frame-flick .flare { opacity: 0.55; }
+.sent { position: absolute; inset: auto 0 46%; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; font-weight: 600; }
 .sent svg { width: 22px; height: 22px; }
-.story .hint { transition: none; }
-.steps { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: var(--s6); max-width: 46ch; }
-.steps li { color: var(--ink); }
-.steps h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.02em; }
-.steps p { color: var(--ink-sub); margin: 0; font-size: 1.125rem; }
-html.motion .story { height: 320vh; view-timeline: --story block; }
-html.motion .story-pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
-html.motion .story-phone { display: block; }
-/* The story is keyframes on one timeline: the scroll position through .story (0% pinned at the top, 100% about to leave).
-   Where scroll-driven animations exist they run with the scroll on the compositor; elsewhere story.js scrubs the same animations. */
-html.motion .story :is(.story-hand, .story-hand .art, .glow, .flare, .hint, .sent, .steps li) {
-  animation-duration: 1s; animation-timing-function: linear; animation-fill-mode: both; animation-play-state: paused;
+/* the fanned set: the same spread as the hero's hand */
+.frame-hand .art[data-i="0"] { transform: translate(-15.79%, 4.17%) rotate(-11.70deg); }
+.frame-hand .art[data-i="1"] { transform: translate(-7.90%, 2.08%) rotate(-5.85deg); }
+.frame-hand .art[data-i="3"] { transform: translate(7.90%, 2.08%) rotate(5.85deg); }
+.frame-hand .art[data-i="4"] { transform: translate(15.79%, 4.17%) rotate(11.70deg); }
+@media (max-width: 860px) { .frames { grid-template-columns: 1fr; gap: var(--s7); } }
+/* Each phone loops its own step, like a short video; nothing is tied to the scroll. Still frames under Reduce Motion. */
+.frame-flick .frame-hand { opacity: 0; }   /* the still frame: already sent */
+@media (prefers-reduced-motion: no-preference) {
+  .frame :is(.frame-hand, .art, .glow, .flare, .sent, .hint) { animation: 4s cubic-bezier(0.33, 1, 0.68, 1) infinite both; }
+  /* 1. pick: the set comes up stacked and fans out */
+  .frame-pick .frame-hand { animation-name: pick-rise; }
+  .frame-pick .art[data-i="0"] { animation-name: fan-0; }
+  .frame-pick .art[data-i="1"] { animation-name: fan-1; }
+  .frame-pick .art[data-i="3"] { animation-name: fan-3; }
+  .frame-pick .art[data-i="4"] { animation-name: fan-4; }
+  /* 2. hold: pulled toward the right edge, the light gathers there */
+  .frame-hold .frame-hand { animation-name: hold-pull; }
+  .frame-hold .glow { animation-name: hold-glow; }
+  /* 3. flick: off the edge in light, then Sent */
+  .frame-flick .frame-hand { animation-name: flick-out; }
+  .frame-flick .flare { animation-name: flick-flare; }
+  .frame-flick .sent { animation-name: flick-sent; }
 }
-@supports (animation-timeline: view()) {
-  html.motion .story :is(.story-hand, .story-hand .art, .glow, .flare, .hint, .sent, .steps li) {
-    animation-duration: auto; animation-timeline: --story; animation-range: contain 0% contain 100%; animation-play-state: running;
-  }
-}
-.story-hand { animation-name: story-hand; }
-@keyframes story-hand {
-  0% { transform: translate(0, 18%) scale(0.94); opacity: 1; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
-  28% { transform: translate(0, 0) scale(1); }
-  30% { transform: translate(0, 0) rotate(0deg) scale(1); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
-  58%, 60% { transform: translate(21%, 0) rotate(4deg) scale(1); animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
-  84%, 100% { transform: translate(208%, 0) rotate(20deg) scale(0.92); opacity: 1; }
-}
-@keyframes story-card-0 { 0% { transform: translate(-2.50%, 1.11%) rotate(-4.00deg); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); } 28%, 100% { transform: translate(-15.79%, 4.17%) rotate(-11.70deg); } }
-.story-hand .art[data-i="0"] { animation-name: story-card-0; }
-@keyframes story-card-1 { 0% { transform: translate(-1.25%, 0.56%) rotate(-2.00deg); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); } 28%, 100% { transform: translate(-7.90%, 2.08%) rotate(-5.85deg); } }
-.story-hand .art[data-i="1"] { animation-name: story-card-1; }
-@keyframes story-card-2 { 0% { transform: translate(0.00%, 0.00%) rotate(0.00deg); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); } 28%, 100% { transform: translate(0.00%, 0.00%) rotate(0.00deg); } }
-.story-hand .art[data-i="2"] { animation-name: story-card-2; }
-@keyframes story-card-3 { 0% { transform: translate(1.25%, 0.56%) rotate(2.00deg); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); } 28%, 100% { transform: translate(7.90%, 2.08%) rotate(5.85deg); } }
-.story-hand .art[data-i="3"] { animation-name: story-card-3; }
-@keyframes story-card-4 { 0% { transform: translate(2.50%, 1.11%) rotate(4.00deg); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); } 28%, 100% { transform: translate(15.79%, 4.17%) rotate(11.70deg); } }
-.story-hand .art[data-i="4"] { animation-name: story-card-4; }
-.story .glow { animation-name: story-glow; }
-@keyframes story-glow { 0%, 30% { opacity: 0; } 58%, 60% { opacity: 0.9; } 80%, 100% { opacity: 0; } }
-.story .flare { animation-name: story-flare; }
-@keyframes story-flare { 0%, 66% { opacity: 0; } 73% { opacity: 0.95; } 81%, 100% { opacity: 0; } }
-.story .hint-pick { animation-name: story-hint-pick; }
-@keyframes story-hint-pick { 0%, 27% { opacity: 1; } 30%, 100% { opacity: 0; } }
-.story .hint-hold { animation-name: story-hint-hold; }
-@keyframes story-hint-hold { 0%, 29% { opacity: 0; } 32%, 58% { opacity: 1; } 62%, 100% { opacity: 0; } }
-.story .sent { animation-name: story-sent; }
-@keyframes story-sent { 0%, 86% { opacity: 0; } 96%, 100% { opacity: 1; } }
-/* the step you are on is lit; the others dim (or hide, on a phone where they stack) */
-.story .steps li:nth-child(1) { animation-name: story-step-1; }
-.story .steps li:nth-child(2) { animation-name: story-step-2; }
-.story .steps li:nth-child(3) { animation-name: story-step-3; }
-@keyframes story-step-1 { 0%, 28% { color: var(--ink); } 32%, 100% { color: var(--ink-sub); } }
-@keyframes story-step-2 { 0%, 28% { color: var(--ink-sub); } 32%, 58% { color: var(--ink); } 62%, 100% { color: var(--ink-sub); } }
-@keyframes story-step-3 { 0%, 58% { color: var(--ink-sub); } 62%, 100% { color: var(--ink); } }
-/* stacked steps (narrow layout) also fade; plain numbers, since Safari ignores var() inside keyframes */
-@keyframes story-fade-1 { 0%, 28% { opacity: 1; } 32%, 100% { opacity: 0; } }
-@keyframes story-fade-2 { 0%, 28% { opacity: 0; } 32%, 58% { opacity: 1; } 62%, 100% { opacity: 0; } }
-@keyframes story-fade-3 { 0%, 58% { opacity: 0; } 62%, 100% { opacity: 1; } }
-
-html.motion #how { padding-bottom: 0; }   /* the pinned screen already ends in space */
+@keyframes pick-rise { 0% { transform: translateY(18%) scale(0.94); opacity: 0; } 15%, 90% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes fan-0 { 0%, 15% { transform: translate(-2.5%, 1.1%) rotate(-4deg); } 40%, 100% { transform: translate(-15.79%, 4.17%) rotate(-11.7deg); } }
+@keyframes fan-1 { 0%, 15% { transform: translate(-1.25%, 0.56%) rotate(-2deg); } 40%, 100% { transform: translate(-7.9%, 2.08%) rotate(-5.85deg); } }
+@keyframes fan-3 { 0%, 15% { transform: translate(1.25%, 0.56%) rotate(2deg); } 40%, 100% { transform: translate(7.9%, 2.08%) rotate(5.85deg); } }
+@keyframes fan-4 { 0%, 15% { transform: translate(2.5%, 1.1%) rotate(4deg); } 40%, 100% { transform: translate(15.79%, 4.17%) rotate(11.7deg); } }
+@keyframes hold-pull { 0%, 10% { transform: none; } 50%, 85% { transform: translate(21%, 0) rotate(4deg); } 100% { transform: none; } }
+@keyframes hold-glow { 0%, 15% { opacity: 0; } 50%, 85% { opacity: 0.9; } 100% { opacity: 0; } }
+@keyframes flick-out { 0%, 15% { transform: translate(21%, 0) rotate(4deg); opacity: 1; animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); } 40%, 100% { transform: translate(208%, 0) rotate(20deg) scale(0.92); opacity: 1; } }
+@keyframes flick-flare { 0%, 30% { opacity: 0; } 40% { opacity: 0.95; } 55%, 100% { opacity: 0; } }
+@keyframes flick-sent { 0%, 50% { opacity: 0; } 62%, 92% { opacity: 1; } 100% { opacity: 0; } }
 
 /* 3. speed: one sentence, and a bar that fills in the real 9.2 seconds */
 .statement { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; color: var(--ink-sub); max-width: 20ch; margin-bottom: var(--s7); }
@@ -284,14 +272,6 @@ footer a:hover { color: var(--ink); }
   .menubar span { display: none; }
   .dropzone { display: none; }   /* too small to read beside the hint at this size */
   .window { margin: 4% 6% 5%; }
-  html.motion .story-pin { grid-template-columns: 1fr; align-content: center; justify-items: center; gap: var(--s5); }
-  html.motion .story-phone { order: -1; }
-  .story-phone .screen { width: min(190px, (100svh - 18em) * 0.46); border-radius: 34px; }
-  html.motion .steps { position: relative; width: 100%; max-width: 46ch; height: 9.5em; }
-  html.motion .steps li { position: absolute; inset: 0; }
-  .story .steps li:nth-child(1) { animation-name: story-step-1, story-fade-1; }
-  .story .steps li:nth-child(2) { animation-name: story-step-2, story-fade-2; }
-  .story .steps li:nth-child(3) { animation-name: story-step-3, story-fade-3; }
 }
 @media (max-width: 520px) {
   .top nav ul { gap: var(--s4); }
