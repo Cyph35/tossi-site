@@ -341,6 +341,7 @@ html.motion .speed.go .xbar i { animation: fill 9.2s linear both; }
 
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .figure { --z: 0.44; height: 230px; max-width: 360px; } .ways-art { --z: 0.4; } }
+@media (max-width: 380px) { .figure { --z: 0.38; height: 200px; } .ways-art { --z: 0.34; } }
 
 /* 6. close */
 .closing { text-align: center; }
