@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tossi Privacy Policy</title>
   <meta name="description" content="Tossi has no servers, accounts, analytics or ads. What moves between your devices, what stays on them, and what each permission is for.">
-  <link rel="canonical" href="https://tossi.netlify.app/privacy.html">
+  <link rel="canonical" href="https://tossi-henna.vercel.app/privacy.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tossi">
   <meta property="og:title" content="Tossi Privacy Policy">
   <meta property="og:description" content="Tossi has no servers, accounts, analytics or ads. What moves between your devices, what stays on them, and what each permission is for.">
-  <meta property="og:url" content="https://tossi.netlify.app/privacy.html">
-  <meta property="og:image" content="https://tossi.netlify.app/img/og.png">
+  <meta property="og:url" content="https://tossi-henna.vercel.app/privacy.html">
+  <meta property="og:image" content="https://tossi-henna.vercel.app/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Tossi: throw photos and files between nearby iPhone, Mac and Android">
@@ -19,7 +19,7 @@
   <meta name="theme-color" content="#f5f5f7">
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,21 +29,22 @@
   </header>
   <main id="main" class="wrap doc">
 <h1>Tossi Privacy Policy</h1>
-<p class="meta">Effective 22 December 2026</p>
+<p class="meta">Effective 26 December 2026</p>
 <p>[developer name] makes Tossi, an app for iPhone, Mac and Android that sends photos, videos and files between your own nearby devices. Tossi has no servers and no accounts. It has no analytics, ads or tracking, and no third-party code that collects data. <strong>We do not collect your data.</strong></p>
 <h2>What moves between your devices</h2>
 <ul>
 <li>Files go <strong>directly</strong> between devices you have paired, over your local network or a direct Wi-Fi link between them. They never pass through us or the internet. Every connection is encrypted and only works with devices you paired by comparing a code.</li>
-<li>A paired device receives:<ul><li>your device name and type</li><li>a random app identifier</li><li>the names and sizes of the files you send</li><li>small previews of them</li></ul></li>
+<li>If a photo or video you send is kept in iCloud Photos, your iPhone first downloads the original from iCloud, as the Photos app would. That download is between your iPhone and Apple, not us.</li>
+<li>A paired device receives:<ul><li>your device name and type</li><li>your device's address on the local network</li><li>a random app identifier</li><li>the names and sizes of the files you send</li><li>small previews of them</li></ul></li>
 <li>When you send several files at once, previews of the first few go with the request.</li>
 <li>While you hold an item toward the edge of the screen, the chosen device may show its preview before you let go. The other person may see a preview before they accept.</li>
 <li>Files are sent exactly as they are. Photos and videos can contain details such as the place and date they were taken.</li>
-<li>Devices nearby can see that a device running Tossi is present, by a random identifier that changes over time, not by its name or files.</li>
+<li>Devices on the same network can see that a device running Tossi is there, and about how many devices it is paired with, but not which ones. While Tossi runs, they may be able to recognise the same device over time. Tossi's announcement never holds your device name or your files. Your system may still show its own network name to the network, as it does for any app.</li>
 <li><strong>Direct Wi-Fi</strong> is on by default on iPhone and Mac so they can connect without a shared network. You can turn it off in Tossi's Settings, under Connection. Android does not use it: it connects over the Wi-Fi network both devices are on.</li>
 </ul>
 <h2>What stays on your device</h2>
 <ul>
-<li>Your paired devices' names, identifiers, security fingerprints, the keys used to recognise them and, on iPhone and Mac, pairing dates. Also your settings.</li>
+<li>Your paired devices' names, identifiers, security fingerprints, the keys used to recognise them and, on iPhone and Mac, pairing dates. Also your settings, including your groups and which devices are paused or always accepted.</li>
 <li>A security key, kept in the Keychain on iPhone and Mac and in the Android Keystore on Android.</li>
 <li>Files you receive. On iPhone they go to Photos (or to Files when Photos can't take them). On Mac they go to Downloads › Tossi, or to a folder you choose in Settings. On Android, photos and videos go to your gallery and other files to Downloads, each in a Tossi folder.</li>
 <li>Recents: the last 20 items you sent or received, with their names, sizes, the device, the time and where the file is. Never the files themselves. Clear Recents empties it.</li>
@@ -54,7 +55,7 @@
 <tr><th scope="row">Local Network</th><td>Finding your paired devices and connecting to them. Android calls this Nearby devices, and asks for it from version 17 on.</td></tr>
 <tr><th scope="row">Camera (iPhone and Android)</th><td>Scanning a pairing code. Images are not saved or sent.</td></tr>
 <tr><th scope="row">Photos (iPhone)</th><td>Showing your photos and videos in Tossi so you can choose or throw them, and saving items you receive. You choose Full or Limited access, and can change it in Settings. Your library is only read on your iPhone; nothing leaves it unless you send it or hold it toward a device, as described above.</td></tr>
-<tr><th scope="row">Photos and videos (Android)</th><td>Showing your photos and videos in Tossi so you can choose or throw them. You can allow all of them or, on Android 14 and newer, only the ones you select. Your library is only read on your phone; nothing leaves it unless you send it or hold it toward a device, as described above.</td></tr>
+<tr><th scope="row">Photos and videos (Android)</th><td>Not asked for. You choose photos and videos in Android's photo picker, and Tossi sees only the ones you pick. Nothing leaves your phone unless you send it or hold it toward a device, as described above.</td></tr>
 <tr><th scope="row">Notifications (iPhone, optional)</th><td>Telling you when a paired device wants to send you something while Tossi is in the background. They are created on your device, with no push server.</td></tr>
 <tr><th scope="row">Notifications (Android, optional)</th><td>Showing a transfer's progress while it runs, also behind other apps.</td></tr>
 </tbody></table>
@@ -63,10 +64,10 @@
 <h2>Keeping and deleting</h2>
 <p>Your data stays on your devices until you delete it:</p>
 <ul>
-<li>Remove a paired device in Tossi.</li>
+<li>Remove a paired device in Tossi. Its name stays in Recents until you clear them.</li>
 <li>Delete received files in Photos, Files or Finder, or in your gallery and Downloads on Android.</li>
-<li>Unfinished incoming files are removed automatically.</li>
-<li>Deleting the app may leave received files on your Mac, and the security key and paired devices in the Keychain.</li>
+<li>Files cut short when Tossi stops mid-transfer are deleted at once, or, if Tossi was closed, the next time it opens.</li>
+<li>Deleting the app from a Mac leaves the files you received, and Tossi's settings and Recents in your user Library, until you remove them. On iPhone and Mac, the security key and paired devices stay in the Keychain.</li>
 <li>On Android, deleting the app removes its security key and paired devices. Received files stay in your gallery and Downloads.</li>
 </ul>
 <p>People you sent files to keep their copies.</p>
@@ -81,7 +82,8 @@
   <footer>
     <div class="wrap">
       <span>© 2026 Tossi</span>
-      <ul><li><a href="privacy.html">Privacy</a></li><li><a href="support.html">Support</a></li></ul>
+      <ul><li><a href="privacy.html">Privacy</a></li><li><a href="support.html">Support</a></li><li><a href="licenses.html">Open-source notices</a></li></ul>
+      <p class="tm">iPhone, Mac, MacBook and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android and Google Play are trademarks of Google LLC. Wi&#8209;Fi is a registered trademark of Wi&#8209;Fi Alliance. Tossi is not affiliated with or endorsed by Apple, Google or Wi&#8209;Fi Alliance.</p>
     </div>
   </footer>
 </body>

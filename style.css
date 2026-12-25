@@ -64,8 +64,8 @@ section { padding-block: var(--chapter); }
 .phone::before { left: -2px; top: 18%; height: 7%; box-shadow: 0 70px 0 0 #3a3a3e, 0 118px 0 0 #3a3a3e; }   /* action button, volume up, volume down */
 .phone::after { right: -2px; top: 27%; height: 11%; }
 .phone .screen { width: 190px; aspect-ratio: 9 / 19.5; border-radius: 38px; }
-.island { position: absolute; top: 2.2%; left: 50%; translate: -50% 0; width: 32%; height: 3.6%; border-radius: 99px; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06); z-index: 4; }
-.statusbar { position: absolute; top: 2.4%; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding-inline: 11% 9%; font-size: 0.75rem; font-weight: 600; z-index: 3; }
+.cam { position: absolute; top: 2.4%; left: 50%; translate: -50% 0; width: 3.8%; aspect-ratio: 1; border-radius: 50%; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06); z-index: 4; }
+.statusbar { position: absolute; top: 2.4%; left: 0; right: 0; display: flex; justify-content: flex-end; align-items: center; padding-inline: 11% 9%; font-size: 0.75rem; font-weight: 600; z-index: 3; }
 .battery { width: 22px; height: 11px; border-radius: 3.5px; border: 1.5px solid rgb(255 255 255 / 0.5); position: relative; }
 .battery::after { content: ""; position: absolute; inset: 1.5px; right: 4px; border-radius: 1.5px; background: #fff; }
 .chip { position: absolute; top: 10%; left: 50%; translate: -50% 0; display: inline-flex; align-items: center; gap: 4px; height: 26px; padding-inline: 9px; border-radius: 999px; background: #1c1c1e; border: 1px solid rgb(255 255 255 / 0.1); font-size: 0.6875rem; font-weight: 600; white-space: nowrap; z-index: 3; }
@@ -77,15 +77,14 @@ section { padding-block: var(--chapter); }
 .phone .screen:has(> .chip)::before { left: 3px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
 .phone .screen:has(> .chip)::after { right: 3px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/%3E%3C/svg%3E"); }
 
-/* MacBook: a thin black bezel with the notch, the macOS menu bar with Tossi's icon, Tossi's panel open under it, an aluminium base */
+/* Laptop: a thin black bezel with a camera dot, the macOS menu bar with Tossi's icon, Tossi's panel open under it, an aluminium base */
 .mac { width: min(760px, 60vw); }
 .lid { position: relative; padding: 2.4% 2.4% 3%; border-radius: 18px 18px 8px 8px; background: #0b0b0c;
   box-shadow: inset 0 0 0 1px #2c2c2f, 0 0 0 1.5px #b8b9bd; }
-.notch { position: absolute; top: 2.4%; left: 50%; translate: -50% 0; width: 11%; height: 3.4%; border-radius: 0 0 8px 8px; background: #0b0b0c; z-index: 4; }
+.lens { position: absolute; top: 0; left: 50%; translate: -50% 0; margin-top: 0.8%; width: 0.8%; min-width: 4px; aspect-ratio: 1; border-radius: 50%; background: #1f1f22; z-index: 4; }
 .display { aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;
   background: radial-gradient(60% 70% at 18% 20%, #4a3a36, transparent 70%), radial-gradient(55% 65% at 85% 30%, #2c3d4b, transparent 70%), radial-gradient(70% 60% at 55% 100%, #34463d, transparent 70%), #1c1c20; }
 .menubar { display: flex; align-items: center; gap: 14px; height: 5.5%; min-height: 16px; padding-inline: 2.5%; font-size: 0.6875rem; color: rgb(255 255 255 / 0.85); background: rgb(0 0 0 / 0.25); }
-.menubar em { font-style: normal; }
 /* Tossi's menu bar icon, highlighted while its panel is open (the Mac app has no Dock icon and no window to send from) */
 .tray { margin-left: auto; width: 22px; height: 70%; border-radius: 4px; background: rgb(255 255 255 / 0.2) center / 13px no-repeat
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='4' width='7' height='10' rx='1.5' fill='%23fff' fill-opacity='.35' stroke='none'/%3E%3Cpath d='M7 16V2h5.5L16 5.5V16z' fill='%23000' fill-opacity='.01' stroke-width='1.4'/%3E%3Cpath d='M9 7h5M9 9.5h5M9 12h5' stroke-width='1.2'/%3E%3C/svg%3E"); }
@@ -155,7 +154,7 @@ section { padding-block: var(--chapter); }
 .frames { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6); }
 .frame { display: grid; justify-items: center; align-content: start; text-align: center; gap: var(--s3); }
 .frame .device { margin-bottom: var(--s4); }
-.frame .island { top: 2.2%; }
+.frame .cam { top: 2.4%; }
 .frame .chip, .frame .screen:has(> .chip)::before, .frame .screen:has(> .chip)::after { top: 9%; }
 .frame h3 { display: inline-flex; align-items: center; gap: var(--s2); font-size: clamp(1.25rem, 2vw, 1.5rem); letter-spacing: -0.02em; margin: 0; }
 .frame p { color: var(--ink-sub); margin: 0; max-width: 32ch; }
@@ -389,6 +388,7 @@ footer a:hover { color: var(--ink); }
 .doc table { width: 100%; border-collapse: collapse; margin: 0 0 var(--s4); font-size: 0.9688rem; }
 .doc th, .doc td { text-align: left; vertical-align: top; padding: var(--s3) var(--s4) var(--s3) 0; border-top: 1px solid var(--line); }
 .doc th { font-weight: 600; }
+.doc td { overflow-wrap: anywhere; }
 @media (min-width: 521px) { .doc th { white-space: nowrap; } }
 .doc .lede { font-size: 1.1875rem; }
 
@@ -411,7 +411,6 @@ footer a:hover { color: var(--ink); }
   .chip .to { display: none; }   /* as in the app: on a narrow bar the device name keeps the room */
   .phone .screen:has(> .chip)::before, .phone .screen:has(> .chip)::after { width: 22px; height: 22px; background-size: 12px; }
   .mac { width: min(340px, 86%); }
-  .menubar span { display: none; }
   .dropzone { display: none; }   /* too small to read beside the hint at this size */
   .window { width: auto; margin: 1% 3% 5%; }
 }
@@ -421,3 +420,5 @@ footer a:hover { color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (max-width: 520px) { .frame .count { right: 8%; } }
+footer .tm { flex-basis: 100%; padding-right: max(0px, 100% - 72ch); margin: 0; font-size: 0.75rem; line-height: 1.5; }
+.doc pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 var(--s5); padding: var(--s4); border-radius: 12px; background: rgb(0 0 0 / 0.04); font-size: 0.8125rem; line-height: 1.5; }

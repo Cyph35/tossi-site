@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tossi.netlify.app/sitemap.xml
+Sitemap: https://tossi-henna.vercel.app/sitemap.xml
