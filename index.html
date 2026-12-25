@@ -3,15 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tossi: throw photos between your iPhone and Mac</title>
-  <meta name="description" content="Tossi sends photos, videos and files between your nearby iPhone and Mac with a flick. Direct, encrypted, no accounts and no cloud.">
+  <title>Tossi: throw photos between your iPhone, Mac and Android</title>
+  <meta name="description" content="Tossi sends photos, videos and files between your nearby iPhone, Mac and Android devices with a flick, to one device or a whole group. Direct, encrypted, no account, no cloud.">
+  <link rel="canonical" href="https://tossi.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tossi">
+  <meta property="og:title" content="Tossi: throw photos between your iPhone, Mac and Android">
+  <meta property="og:description" content="Tossi sends photos, videos and files between your nearby iPhone, Mac and Android devices with a flick, to one device or a whole group. Direct, encrypted, no account, no cloud.">
+  <meta property="og:url" content="https://tossi.netlify.app/">
+  <meta property="og:image" content="https://tossi.netlify.app/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tossi: throw photos and files between nearby iPhone, Mac and Android">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f5f5f7">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="img/favicon.png" type="image/png">
-  <link rel="stylesheet" href="style.css?v=11">
-  <script>document.documentElement.classList.add("js")</script>
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=14">
   <script src="throw.js?v=11" defer></script>
-  <script src="story.js?v=11" defer></script>
+  <script src="story.js?v=12" defer></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -31,8 +42,8 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-copy">
         <h1 id="hero-title">Throw it. It lands.</h1>
-        <p class="lead">Photos, videos and files go from your iPhone to your Mac, or to another iPhone, with a flick. No cables, no accounts, no cloud.</p>
-        <p class="avail">Coming to the App Store for iPhone and Mac.</p>
+        <p class="lead">Photos, videos and files go from your phone to your Mac, or to another phone, with a flick. No cables, no accounts, no cloud.</p>
+        <p class="avail">Coming to the App Store for iPhone and Mac, and to Google Play for Android.</p>
       </div>
 
       <div class="wrap scene" id="try" role="group" aria-label="Try it: an iPhone and a MacBook">
@@ -40,8 +51,8 @@
           <div class="screen">
             <div class="statusbar" aria-hidden="true"><span>9:41</span><i class="battery"></i></div>
             <span class="island" aria-hidden="true"></span>
-            <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>MacBook</span>
-            <button class="hand" type="button"></button>
+            <span class="chip" aria-hidden="true"><span class="to">Send to</span>MacBook<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            <button class="hand" type="button" aria-label="A photo on the iPhone"></button>
             <p class="hint" aria-hidden="true"></p>
             <p class="toast" aria-hidden="true"></p>
           </div>
@@ -49,11 +60,10 @@
         <div class="device mac" data-device="mac">
           <div class="lid">
             <div class="display">
-              <div class="menubar" aria-hidden="true"><b>Tossi</b><span>File</span><span>Edit</span><span>Window</span><em>9:41</em></div>
+              <div class="menubar" aria-hidden="true"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><i class="tray"></i><em>9:41</em></div>
               <div class="window">
-                <div class="titlebar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span>Tossi</div>
                 <div class="screen">
-                  <div class="dropzone" aria-hidden="true">Drag files here or to the drop zone.</div>
+                  <div class="dropzone" aria-hidden="true">Drop files here, on Tossi in the menu bar or on the drop zone.</div>
                   <p class="hint" aria-hidden="true"></p>
                   <p class="toast" aria-hidden="true"></p>
                 </div>
@@ -87,7 +97,7 @@
             <div class="screen">
               <div class="statusbar"><span>9:41</span><i class="battery"></i></div>
               <span class="island"></span>
-              <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>MacBook</span>
+              <span class="chip"><span class="to">Send to</span>MacBook<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
               <div class="frame-hand"></div>
               <p class="hint">Pick a whole set.</p>
             </div>
@@ -100,7 +110,7 @@
             <div class="screen">
               <div class="statusbar"><span>9:41</span><i class="battery"></i></div>
               <span class="island"></span>
-              <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>MacBook</span>
+              <span class="chip"><span class="to">Send to</span>MacBook<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
               <div class="frame-hand"></div>
               <div class="glow" data-edge="right"></div>
               <p class="hint">Flick to throw to MacBook.</p>
@@ -114,32 +124,27 @@
             <div class="screen">
               <div class="statusbar"><span>9:41</span><i class="battery"></i></div>
               <span class="island"></span>
-              <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>MacBook</span>
+              <span class="chip"><span class="to">Send to</span>MacBook<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
               <div class="frame-hand"></div>
               <div class="flare" data-edge="right"></div>
               <p class="sent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.7L16 9.8"/></svg>Sent to MacBook</p>
             </div>
           </div>
           <h3><span class="num" aria-hidden="true">3</span>Flick</h3>
-          <p>It leaves in light and lands on the other device, in the direction you threw it. A set spreads apart as it arrives, and the other side chooses to accept it.</p>
+          <p>It leaves in light and lands on the other device, in the direction you threw it. A set spreads apart as it arrives. An iPhone asks before it takes something from another phone, until you choose to always accept.</p>
         </li>
       </ol>
     </section>
 
-    <!-- 3. Speed, shown in real time -->
+    <!-- 3. Speed -->
     <section class="speed" aria-labelledby="speed-title">
       <div class="wrap split">
         <div>
-        <h2 id="speed-title" class="statement">A <strong>789&nbsp;MB</strong> video crossed from iPhone to Mac in <strong>9.2&nbsp;seconds</strong>.</h2>
-        <div class="run" aria-hidden="true">
-          <div class="track"><i></i></div>
-          <div class="run-labels"><span class="mb">789 MB</span><span class="secs">9.2 s</span></div>
+        <h2 id="speed-title" class="statement">As fast as <strong>the link</strong> between your devices.</h2>
+        <p class="note">iPhone and Mac try a direct link first, even when both are on the same Wi&#8209;Fi. Start the next throw while one is still going; up to four travel at once.</p>
         </div>
-        <button class="play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch 9.2 seconds</button>
-        <p class="note">Measured on a direct link: a MacBook on the iPhone's Personal Hotspot. Start the next throw while one is still going; up to four travel at once.</p>
-        </div>
-        <!-- The video on its way: the iPhone sends it, the Mac fills its bar in step with the timer. -->
-        <div class="figure speed-art" aria-hidden="true"><span class="at mc"><div class="device mac"><div class="lid"><div class="display"><div class="menubar"><b>Tossi</b><span>File</span><span>Edit</span><span>Window</span><em>9:41</em></div><div class="window"><div class="titlebar"><span class="lights"><i></i><i></i><i></i></span>Tossi</div><div class="screen"><div class="xfer"><span class="f-card"><span class="art bands" style="--base:#2E2A3F;--accent:#A79BC9"></span><span class="play-dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><b>Beach day.mov</b><span class="xbar"><i></i></span><span class="xmeta"><span>789 MB</span><span>4:12</span></span></div></div></div></div><span class="notch"></span></div><div class="base"></div></div></span><span class="at ph"><div class="device phone"><div class="screen"><div class="statusbar"><span>9:41</span><i class="battery"></i></div><span class="island"></span><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>MacBook</span><span class="f-card"><span class="art bands" style="--base:#2E2A3F;--accent:#A79BC9"></span><span class="play-dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="glow" data-edge="right"></span><p class="hint">Sending to MacBook</p></div></div></span></div>
+        <!-- The video on its way: the iPhone sends it, the Mac takes it. -->
+        <div class="figure speed-art" aria-hidden="true"><span class="at mc"><div class="device mac"><div class="lid"><div class="display"><div class="menubar"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><i class="tray"></i><em>9:41</em></div><div class="window"><div class="screen"><div class="xfer"><span class="f-card"><span class="art bands" style="--base:#2E2A3F;--accent:#A79BC9"></span><span class="play-dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><b>Beach day.mov</b><span class="xbar"><i></i></span><span class="xmeta"><span>From iPhone</span><span>4:12</span></span></div></div></div></div><span class="notch"></span></div><div class="base"></div></div></span><span class="at ph"><div class="device phone"><div class="screen"><div class="statusbar"><span>9:41</span><i class="battery"></i></div><span class="island"></span><span class="chip"><span class="to">Send to</span>MacBook<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><span class="f-card"><span class="art bands" style="--base:#2E2A3F;--accent:#A79BC9"></span><span class="play-dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><span class="glow" data-edge="right"></span><p class="hint">Sending to MacBook</p></div></div></span></div>
       </div>
     </section>
 
@@ -147,33 +152,47 @@
     <section class="ways" aria-labelledby="ways-title">
       <div class="wrap split">
         <div>
-        <h2 id="ways-title" class="ways-line">iPhone to Mac.<br><span>Mac to iPhone.</span><br><span>iPhone to iPhone.</span></h2>
-        <p class="ways-copy">On the Mac, drop files on the Tossi window, or on the drop zone at the edge of your screen. Photos and videos land in Photos on iPhone; files land in Downloads on the Mac.</p>
+        <h2 id="ways-title" class="ways-line">iPhone to Mac.<br><span>Mac to iPhone.</span><br><span>iPhone to iPhone.</span><br><span>Android, too.</span></h2>
+        <p class="ways-copy">Every device sends and receives. On the Mac, Tossi lives in the menu bar: drop files on its icon, or on the drop zone at the edge of your screen, and drag what arrives straight into any app. Photos and videos land in Photos on iPhone and in your gallery on Android. On the Mac, everything lands in Downloads, or in a folder you choose. Android needs both devices on the same Wi&#8209;Fi.</p>
         </div>
         <!-- Three devices, each mid-throw: leaving the iPhone, landing on the Mac, landing on the other iPhone. -->
-        <div class="figure ways-art" aria-hidden="true"><span class="at mc"><div class="device mac"><div class="lid"><div class="display"><div class="menubar"><b>Tossi</b><span>File</span><span>Edit</span><span>Window</span><em>9:41</em></div><div class="window"><div class="titlebar"><span class="lights"><i></i><i></i><i></i></span>Tossi</div><div class="screen"><span class="f-card"><span class="art rings" style="--base:#3B2F2A;--accent:#E0A27A"></span></span><span class="flare" data-edge="left"></span><p class="toast on">From iPhone</p></div></div></div><span class="notch"></span></div><div class="base"></div></div></span><span class="at ph left"><div class="device phone"><div class="screen"><div class="statusbar"><span>9:41</span><i class="battery"></i></div><span class="island"></span><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>MacBook</span><span class="f-card"><span class="art rings" style="--base:#3B2F2A;--accent:#E0A27A"></span></span><span class="glow" data-edge="right"></span></div></div></span><span class="at ph right"><div class="device phone"><div class="screen"><div class="statusbar"><span>9:41</span><i class="battery"></i></div><span class="island"></span><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/></svg>iPhone</span><span class="f-card"><span class="art bands" style="--base:#23343A;--accent:#7FB8C4"></span></span><span class="flare" data-edge="left"></span></div></div></span></div>
+        <div class="figure ways-art" aria-hidden="true"><span class="at mc"><div class="device mac"><div class="lid"><div class="display"><div class="menubar"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><i class="tray"></i><em>9:41</em></div><div class="window"><div class="screen"><span class="f-card"><span class="art rings" style="--base:#3B2F2A;--accent:#E0A27A"></span></span><span class="flare" data-edge="left"></span><p class="toast on">From iPhone</p></div></div></div><span class="notch"></span></div><div class="base"></div></div></span><span class="at ph left"><div class="device phone"><div class="screen"><div class="statusbar"><span>9:41</span><i class="battery"></i></div><span class="island"></span><span class="chip"><span class="to">Send to</span>MacBook<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><span class="f-card"><span class="art rings" style="--base:#3B2F2A;--accent:#E0A27A"></span></span><span class="glow" data-edge="right"></span></div></div></span><span class="at ph right"><div class="device phone"><div class="screen"><div class="statusbar"><span>9:41</span><i class="battery"></i></div><span class="island"></span><span class="chip"><span class="to">Send to</span>iPhone<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span><span class="f-card"><span class="art bands" style="--base:#23343A;--accent:#7FB8C4"></span></span><span class="flare" data-edge="left"></span></div></div></span></div>
       </div>
     </section>
 
-    <!-- 5. Privacy, the one dark band -->
+    <!-- 5. Groups and Recents: the Send to sheet as built (groups on top, devices below) -->
+    <section class="groups" aria-labelledby="groups-title">
+      <div class="wrap split">
+        <div>
+        <h2 id="groups-title">One throw.<br><span>The whole group.</span></h2>
+        <p class="groups-copy">Put your devices in groups, like Family or Work, and one throw goes to the whole group. Or send to all your devices at once. Make a group from Send to or in Settings, on iPhone, Mac and Android. Only the device you make it on sees your groups.</p>
+        <p class="note">Recents keeps the last 20 things you sent or received, ready to open or share again. A file that arrives with a name already taken is saved beside it as “name (1)”, so nothing is overwritten.</p>
+        </div>
+        <!-- One phone with Send to open; Family is the target. -->
+        <div class="figure sendto-art" aria-hidden="true"><span class="at ph"><div class="device phone"><div class="screen"><div class="statusbar"><span>9:41</span><i class="battery"></i></div><span class="island"></span><div class="sheet"><span class="done">Done</span><b class="title">Send to</b><small>Groups</small><ul><li>All devices<em>4</em></li><li class="on">Family<em>3</em><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4L18 8"/></svg></i></li><li>Work<em>1</em></li><li class="add">New group</li></ul><small>Devices</small><ul><li>MacBook<span class="c on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4L18 8"/></svg></span></li><li>Maya’s iPhone<span class="c on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4L18 8"/></svg></span></li><li>Sam’s Android<span class="c on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12.5 4 4L18 8"/></svg></span></li><li>Work Mac<span class="c"></span></li></ul></div></div></div></span></div>
+      </div>
+    </section>
+
+    <!-- 6. Privacy, the one dark band -->
     <section class="privacy" aria-labelledby="privacy-title">
       <div class="wrap split">
         <div>
         <h2 id="privacy-title">Nothing to collect.</h2>
-        <p class="privacy-copy">Tossi has no servers, no accounts, no analytics and no ads. You pair your devices once by comparing a code on both screens. Every connection after that is encrypted and goes straight from one device to the other, over your Wi-Fi or a direct link between them.</p>
+        <p class="privacy-copy">Tossi has no servers, no accounts, no analytics and no ads. You pair your devices once by comparing a code on both screens. Every connection after that is encrypted and goes straight from one device to the other, over your Wi&#8209;Fi or a direct link between them.</p>
         <p><a href="privacy.html">Read the privacy policy</a></p>
         </div>
         <!-- Pairing as it really looks: the same code on both screens, checked by you. -->
-        <div class="figure pair-art" aria-hidden="true"><span class="at mc"><div class="device mac"><div class="lid"><div class="display"><div class="menubar"><b>Tossi</b><span>File</span><span>Edit</span><span>Window</span><em>9:41</em></div><div class="window"><div class="titlebar"><span class="lights"><i></i><i></i><i></i></span>Tossi</div><div class="screen"><div class="sas"><b class="t">Pair with “iPhone”?</b><small>Only continue if your iPhone is showing this code right now:</small><b class="code">482913</b><span class="btns"><i>Cancel</i><i class="on">Continue</i></span></div></div></div></div><span class="notch"></span></div><div class="base"></div></div></span><span class="at ph"><div class="device phone"><div class="screen"><div class="statusbar"><span>9:41</span><i class="battery"></i></div><span class="island"></span><div class="sas"><b class="code">482913</b><small>Check that the other device shows the same code.</small><span class="btns col"><i class="on">It matches</i><i>Cancel</i></span></div></div></div></span></div>
+        <div class="figure pair-art" aria-hidden="true"><span class="at mc"><div class="device mac"><div class="lid"><div class="display"><div class="menubar"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><i class="tray"></i><em>9:41</em></div><div class="window"><div class="screen"><div class="sas"><b class="t">Pair with “iPhone”?</b><small>Only continue if your iPhone is showing this code right now:</small><b class="code">482913</b><span class="btns"><i>Cancel</i><i class="on">Continue</i></span></div></div></div></div><span class="notch"></span></div><div class="base"></div></div></span><span class="at ph"><div class="device phone"><div class="screen"><div class="statusbar"><span>9:41</span><i class="battery"></i></div><span class="island"></span><div class="sas"><b class="code">482913</b><small>Check that the other device shows the same code.</small><span class="btns col"><i class="on">It matches</i><i>Cancel</i></span></div></div></div></span></div>
       </div>
     </section>
 
-    <!-- 6. Close -->
+    <!-- 7. Close -->
     <section class="closing" aria-labelledby="closing-title">
       <div class="wrap">
         <img class="icon" src="img/icon.webp" width="112" height="112" loading="lazy" decoding="async" alt="">
         <h2 id="closing-title">Tossi</h2>
-        <p class="avail">Coming to the App Store for iPhone and Mac.</p>
+        <p class="avail">Coming to the App Store for iPhone and Mac, and to Google Play for Android.</p>
+        <p class="note">Pay once, before you download. No subscription and no in-app purchases, and you can pair as many devices as you like. One App Store purchase covers iPhone and Mac; Google Play is a separate purchase.</p>
         <a class="again" href="#try">Throw one more</a>
       </div>
     </section>

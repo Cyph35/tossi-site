@@ -68,10 +68,16 @@ section { padding-block: var(--chapter); }
 .statusbar { position: absolute; top: 2.4%; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding-inline: 11% 9%; font-size: 0.75rem; font-weight: 600; z-index: 3; }
 .battery { width: 22px; height: 11px; border-radius: 3.5px; border: 1.5px solid rgb(255 255 255 / 0.5); position: relative; }
 .battery::after { content: ""; position: absolute; inset: 1.5px; right: 4px; border-radius: 1.5px; background: #fff; }
-.chip { position: absolute; top: 10%; left: 50%; translate: -50% 0; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #1c1c1e; border: 1px solid rgb(255 255 255 / 0.1); font-size: 0.75rem; font-weight: 600; white-space: nowrap; z-index: 3; }
-.chip svg { width: 15px; height: 15px; }
+.chip { position: absolute; top: 10%; left: 50%; translate: -50% 0; display: inline-flex; align-items: center; gap: 4px; height: 26px; padding-inline: 9px; border-radius: 999px; background: #1c1c1e; border: 1px solid rgb(255 255 255 / 0.1); font-size: 0.6875rem; font-weight: 600; white-space: nowrap; z-index: 3; }
+.chip .to { font-weight: 400; color: #a1a1a6; }
+.chip .chev { width: 9px; height: 9px; color: #a1a1a6; }
+/* the iPhone's top bar as built: Recents and Settings as round buttons either side of the Send to chip */
+.phone .screen:has(> .chip)::before, .phone .screen:has(> .chip)::after { content: ""; position: absolute; top: 10%; width: 26px; height: 26px; border-radius: 50%; z-index: 3;
+  background: #1c1c1e center / 14px no-repeat; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
+.phone .screen:has(> .chip)::before { left: 3px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+.phone .screen:has(> .chip)::after { right: 3px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/%3E%3C/svg%3E"); }
 
-/* MacBook: a thin black bezel with the notch, the macOS menu bar and a Tossi window, an aluminium base */
+/* MacBook: a thin black bezel with the notch, the macOS menu bar with Tossi's icon, Tossi's panel open under it, an aluminium base */
 .mac { width: min(760px, 60vw); }
 .lid { position: relative; padding: 2.4% 2.4% 3%; border-radius: 18px 18px 8px 8px; background: #0b0b0c;
   box-shadow: inset 0 0 0 1px #2c2c2f, 0 0 0 1.5px #b8b9bd; }
@@ -79,11 +85,11 @@ section { padding-block: var(--chapter); }
 .display { aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column;
   background: radial-gradient(60% 70% at 18% 20%, #4a3a36, transparent 70%), radial-gradient(55% 65% at 85% 30%, #2c3d4b, transparent 70%), radial-gradient(70% 60% at 55% 100%, #34463d, transparent 70%), #1c1c20; }
 .menubar { display: flex; align-items: center; gap: 14px; height: 5.5%; min-height: 16px; padding-inline: 2.5%; font-size: 0.6875rem; color: rgb(255 255 255 / 0.85); background: rgb(0 0 0 / 0.25); }
-.menubar em { margin-left: auto; font-style: normal; }
-.window { flex: 1; margin: 6% 17% 9%; display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: #1c1c1e; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 22px 44px -16px rgb(0 0 0 / 0.7); }
-.titlebar { display: flex; align-items: center; gap: var(--s3); height: 28px; padding-inline: 10px; font-size: 0.75rem; font-weight: 600; color: #c7c7cc; border-bottom: 1px solid rgb(255 255 255 / 0.07); flex: none; }
-.titlebar .lights { display: flex; gap: 7px; }
-.titlebar i { width: 11px; height: 11px; border-radius: 50%; background: #48484c; }
+.menubar em { font-style: normal; }
+/* Tossi's menu bar icon, highlighted while its panel is open (the Mac app has no Dock icon and no window to send from) */
+.tray { margin-left: auto; width: 22px; height: 70%; border-radius: 4px; background: rgb(255 255 255 / 0.2) center / 13px no-repeat
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='4' width='7' height='10' rx='1.5' fill='%23fff' fill-opacity='.35' stroke='none'/%3E%3Cpath d='M7 16V2h5.5L16 5.5V16z' fill='%23000' fill-opacity='.01' stroke-width='1.4'/%3E%3Cpath d='M9 7h5M9 9.5h5M9 12h5' stroke-width='1.2'/%3E%3C/svg%3E"); }
+.window { flex: 1; width: 62%; margin: 1% 2.5% 9% auto; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; background: #1c1c1e; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 22px 44px -16px rgb(0 0 0 / 0.7); }
 .mac .screen { flex: 1; background: radial-gradient(120% 90% at 50% 0%, #1b1b1f, #0b0b0d); }
 .base { position: relative; height: 15px; margin-inline: -7%; border-radius: 2px 2px 14px 14px / 2px 2px 10px 10px;
   background: linear-gradient(#e8e9eb, #c4c5c9 45%, #8f9095); box-shadow: 0 30px 40px -24px rgb(0 0 0 / 0.5); }
@@ -150,7 +156,7 @@ section { padding-block: var(--chapter); }
 .frame { display: grid; justify-items: center; align-content: start; text-align: center; gap: var(--s3); }
 .frame .device { margin-bottom: var(--s4); }
 .frame .island { top: 2.2%; }
-.frame .chip { top: 9%; }
+.frame .chip, .frame .screen:has(> .chip)::before, .frame .screen:has(> .chip)::after { top: 9%; }
 .frame h3 { display: inline-flex; align-items: center; gap: var(--s2); font-size: clamp(1.25rem, 2vw, 1.5rem); letter-spacing: -0.02em; margin: 0; }
 .frame p { color: var(--ink-sub); margin: 0; max-width: 32ch; }
 .num { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--ink); color: var(--raised, #fff); font-size: 0.8em; font-variant-numeric: tabular-nums; }
@@ -195,22 +201,12 @@ section { padding-block: var(--chapter); }
 @keyframes flick-flare { 0%, 30% { opacity: 0; } 40% { opacity: 0.95; } 55%, 100% { opacity: 0; } }
 @keyframes flick-sent { 0%, 50% { opacity: 0; } 62%, 92% { opacity: 1; } 100% { opacity: 0; } }
 
-/* 3. speed: one sentence, and a bar that fills in the real 9.2 seconds */
+/* 3. speed: one sentence */
 .statement { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; color: var(--ink-sub); max-width: 20ch; margin-bottom: var(--s7); }
 .statement strong { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
-.run { margin-bottom: var(--s5); }
-.track { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
-.track i { display: block; height: 100%; background: var(--ink); border-radius: inherit; transform-origin: left; }
-.play { display: none; }
-html.motion .play { display: inline-flex; align-items: center; gap: var(--s2); margin-top: var(--s4); font: inherit; font-size: 0.9375rem; font-weight: 600; min-height: 40px; padding: 0 var(--s4); border: 1px solid var(--line); border-radius: 999px; background: var(--raised); color: var(--ink); cursor: pointer; }
-.play svg { width: 14px; height: 14px; }
-html.motion .speed.go .track i { animation: fill 9.2s linear both; }
-@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.run-labels { display: flex; justify-content: space-between; margin-top: var(--s3); font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.run-labels .secs { color: var(--ink-sub); }
 .note { color: var(--ink-sub); max-width: 60ch; }
 
-/* 4. every direction, said in three lines */
+/* 4. every direction, one per line */
 .ways { padding-top: 0; }
 .ways-line { font-size: clamp(2.75rem, 7.2vw, 6rem); line-height: 1.02; letter-spacing: -0.025em; margin-bottom: var(--s6); }
 .ways-line span { color: var(--ink-sub); }
@@ -243,14 +239,13 @@ html.motion .speed.go .track i { animation: fill 9.2s linear both; }
   background: rgb(255 255 255 / 0.22); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); color: #fff; }
 .play-dot svg { width: 44%; margin-left: 8%; }
 
-/* speed: the phone mid-send, the Mac filling its bar */
+/* speed: the phone mid-send, the Mac taking it */
 .speed-art .ph .f-card { translate: -38% -50%; rotate: 4deg; }   /* pulled toward the Mac */
 .xfer { position: absolute; inset: 0; display: grid; grid-template-columns: 38% 1fr; grid-template-rows: auto auto auto; align-content: center; column-gap: 6%; row-gap: 10px; padding: 0 9%; color: #f5f5f7; }
 .xfer .f-card { position: relative; left: auto; top: auto; width: 100%; translate: none; grid-row: 1 / 4; }
 .xfer b { align-self: end; font-size: 1rem; }
 .xbar { height: 6px; border-radius: 3px; background: rgb(255 255 255 / 0.14); overflow: hidden; }
 .xbar i { display: block; height: 100%; border-radius: inherit; background: #f5f5f7; transform-origin: left; }
-html.motion .speed.go .xbar i { animation: fill 9.2s linear both; }
 .xmeta { display: flex; justify-content: space-between; font-size: 0.8125rem; color: #a1a1a6; font-variant-numeric: tabular-nums; }
 
 /* directions: an iPhone on each side of the Mac */
@@ -261,6 +256,30 @@ html.motion .speed.go .xbar i { animation: fill 9.2s linear both; }
 .ways-art .ph.right { left: auto; right: 0; }
 .ways-art .ph.left .f-card { translate: -38% -50%; rotate: 4deg; }
 .ways-art .mac .f-card { width: 40%; top: 52%; }
+
+/* groups: one phone with Send to open, as the app draws it (dark grouped list, large title) */
+.groups { padding-top: 0; }
+.groups h2 { font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1.04; letter-spacing: -0.025em; margin-bottom: var(--s6); }
+.groups h2 span { color: var(--ink-sub); }
+.groups-copy { font-size: clamp(1.125rem, 1.6vw, 1.3125rem); color: var(--ink-sub); max-width: 46ch; }
+.groups .note { margin-top: var(--s5); }
+.sendto-art { --z: 1; height: auto; display: grid; place-items: center; }
+.sendto-art .at { position: relative; }
+.sheet { position: absolute; inset: 8% 0 0; padding: 7% 7% 0; border-radius: 14px 14px 0 0; background: #1c1c1e; color: #f5f5f7; font-size: 0.625rem; }
+.sheet .done { position: absolute; top: 5%; right: 7%; font-weight: 600; font-size: 0.6875rem; }
+.sheet .title { display: block; margin: 16% 0 3%; font-size: 1.25rem; letter-spacing: -0.01em; }
+.sheet small { display: block; margin: 7% 0 2% 6%; font-size: 0.5625rem; color: #8e8e93; text-transform: uppercase; letter-spacing: 0.02em; }
+.sheet ul { margin: 0; padding: 0; list-style: none; border-radius: 9px; background: #2c2c2e; overflow: hidden; }
+.sheet li { display: flex; align-items: center; gap: 6px; height: 25px; padding-inline: 9px; box-shadow: inset 0 -0.5px 0 rgb(255 255 255 / 0.12); }
+.sheet li:last-child { box-shadow: none; }
+.sheet li em { font-style: normal; color: #8e8e93; }
+.sheet li i, .sheet li .c { margin-left: auto; display: grid; place-items: center; }
+.sheet li i svg { width: 11px; height: 11px; }
+.sheet li.on { font-weight: 600; }
+.sheet li.add::before { content: "+"; font-size: 0.875rem; font-weight: 600; }
+.sheet .c { width: 13px; height: 13px; border-radius: 50%; box-shadow: inset 0 0 0 1px #636366; }
+.sheet .c.on { background: #f5f5f7; color: #1c1c1e; box-shadow: none; }
+.sheet .c svg { width: 9px; height: 9px; }
 
 /* privacy: the real pairing check on both screens */
 .sas { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 10%; text-align: center; color: #f5f5f7; }
@@ -342,6 +361,7 @@ html.motion .speed.go .xbar i { animation: fill 9.2s linear both; }
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .figure { --z: 0.44; height: 230px; max-width: 360px; } .ways-art { --z: 0.4; } }
 @media (max-width: 380px) { .figure { --z: 0.38; height: 200px; } .ways-art { --z: 0.34; } }
+@media (max-width: 520px) { .sendto-art { --z: 0.8; height: auto; } }   /* one phone, its list must stay readable */
 
 /* 6. close */
 .closing { text-align: center; }
@@ -354,7 +374,7 @@ html.motion .speed.go .xbar i { animation: fill 9.2s linear both; }
 footer { border-top: 1px solid var(--line); padding-block: var(--s5) var(--s6); color: var(--ink-sub); font-size: 0.8125rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s4); }
 footer ul { display: flex; gap: var(--s5); list-style: none; margin: 0; padding: 0; }
-footer a { text-decoration: none; }
+footer a { text-decoration: none; display: inline-block; padding-block: 6px; }
 footer a:hover { color: var(--ink); }
 
 /* reading pages */
@@ -387,14 +407,17 @@ footer a:hover { color: var(--ink); }
   .phone .screen { width: 160px; border-radius: 32px; }
   .phone .hint { font-size: 0.75rem; padding-inline: var(--s2); }
   .statusbar { font-size: 0.625rem; }
-  .chip { font-size: 0.6875rem; padding: 4px 9px; }
+  .chip { height: 22px; padding-inline: 9px; }
+  .chip .to { display: none; }   /* as in the app: on a narrow bar the device name keeps the room */
+  .phone .screen:has(> .chip)::before, .phone .screen:has(> .chip)::after { width: 22px; height: 22px; background-size: 12px; }
   .mac { width: min(340px, 86%); }
   .menubar span { display: none; }
   .dropzone { display: none; }   /* too small to read beside the hint at this size */
-  .window { margin: 4% 6% 5%; }
+  .window { width: auto; margin: 1% 3% 5%; }
 }
 @media (max-width: 520px) {
   .top nav ul { gap: var(--s4); }
   .top nav li:first-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 520px) { .frame .count { right: 8%; } }

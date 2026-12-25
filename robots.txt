@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tossi.netlify.app/sitemap.xml
